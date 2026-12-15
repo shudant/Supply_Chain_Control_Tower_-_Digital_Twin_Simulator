@@ -1,0 +1,6 @@
+#### run in the terminal #####
+python -m venv .venv
+
+#### if this is not working ######
+
+py -m venv .venv
