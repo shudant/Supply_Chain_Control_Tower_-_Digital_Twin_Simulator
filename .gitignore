@@ -159,6 +159,10 @@ ENV/
 env.bak/
 venv.bak/
 
+
+#file
+members.txt 
+
 # Conda environments
 conda-meta/
 
