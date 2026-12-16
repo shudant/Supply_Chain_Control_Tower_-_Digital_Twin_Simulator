@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+xgboost
+streamlit
+plotly
+folium
+streamlit-folium
+sqlalchemy
+joblib
+openpyxl
+matplotlib
+pytest
