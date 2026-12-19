@@ -159,9 +159,24 @@ ENV/
 env.bak/
 venv.bak/
 
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+data/raw/*.csv
+data/processed/*.csv
+models/*.joblib
+reports/*.json
+reports/*.csv
+reports/*.html
+logs/*.log
+.pytest_cache/
+
 
 #file
 members.txt 
+Responsibilities.docx
 
 # Conda environments
 conda-meta/
