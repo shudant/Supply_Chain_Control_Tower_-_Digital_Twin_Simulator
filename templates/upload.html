@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block heading %}Data Ingestion & ETL{% endblock %}{% block content %}<section class="panel">
+  <h2>Upload dataset (CSV or Excel)</h2>
+  <p>Download the dataset from <a
+      href="https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis"
+      target="_blank" rel="noreferrer">Kaggle – DataCo Smart Supply Chain</a>, then upload the CSV or Excel file
+    here.</p>
+  <form method="post" enctype="multipart/form-data"><label class="drop"><input type="file" name="dataset" accept=".csv,.xlsx,.xls"
+        required><b>Choose CSV or Excel file</b><span>Supported: .csv &middot; .xlsx &middot; .xls &middot; max 150
+        MB</span></label><button class="button">Run ETL pipeline</button></form>
+  <h3>ETL operations</h3>
+  <ul>
+    <li>Column standardization and DataCo field mapping</li>
+    <li>Required-field validation and numeric conversion</li>
+    <li>Missing-row handling and duplicate shipment removal</li>
+    <li>Derived late flag and lead-time variance</li>
+    <li>Writes cleaned data to <code>data/processed/supply_chain_clean.csv</code></li>
+  </ul>
+</section>{% endblock %}

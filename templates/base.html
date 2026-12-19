@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title or 'Supply Chain Control Tower' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="brand">◈ CONTROL TOWER</div>
+    <nav><a href="/">Overview</a><a href="/upload">Upload CSV / ETL</a><a href="/analytics">EDA · PCA · LDA</a><a
+        href="/train">Model Lab</a><a href="/shipments">Shipments</a><a href="/simulation">Digital Twin</a></nav>
+    <div class="side-note">DataCo Smart Supply Chain<br>CSV-powered analytics</div>
+  </aside>
+  <main class="main">
+    <header>
+      <div><small>SUPPLY CHAIN INTELLIGENCE</small>
+        <h1>{% block heading %}Control Tower{% endblock %}</h1>
+      </div><span class="live">● SYSTEM READY</span>
+    </header>{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div
+      class="alert {{category}}">{{message}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}<footer>
+      Supply Chain Control Tower · Flask · Python · CSV storage</footer>
+  </main>
+  <script src="{{ url_for('static',filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>

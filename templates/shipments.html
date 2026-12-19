@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block heading %}Shipment Explorer{% endblock %}{% block content %}<section class="panel">
+    <h2>Cleaned shipment records</h2>
+    <p>Showing up to 500 of {{ '{:,}'.format(total) }} rows.</p>{% if records %}<div class="scroll">
+        <table>
+            <thead>
+                <tr>{% for c in columns %}<th>{{c}}</th>{% endfor %}</tr>
+            </thead>
+            <tbody>{% for r in records %}<tr>{% for c in columns %}<td>{{r[c]}}</td>{% endfor %}</tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>{% else %}<p>No data loaded yet. <a href="/upload">Upload CSV</a>.</p>{% endif %}
+</section>{% endblock %}

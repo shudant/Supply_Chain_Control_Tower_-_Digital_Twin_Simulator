@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% block heading %}Exploratory Analytics{% endblock %}{% block content %}{% if summary %}
+<section class="grid cards">
+    <article class="metric"><small>ROWS</small><strong>{{ '{:,}'.format(summary.rows) }}</strong></article>
+    <article class="metric"><small>COLUMNS</small><strong>{{ summary.columns }}</strong></article>
+    <article class="metric"><small>DUPLICATES</small><strong>{{ summary.duplicates }}</strong></article>
+    <article class="metric"><small>LDA</small><strong>{{ summary.lda_status }}</strong></article>
+</section>
+<section class="panel">
+    <h2>EDA outputs</h2>
+    <p>Numeric distribution charts, correlation matrix, missing-value summary and descriptive statistics are generated
+        under <code>reports/</code>.</p><a href="/reports/correlation.html">Open correlation chart</a> · <a
+        href="/reports/pca.html">Open PCA</a> · <a href="/reports/lda.html">Open LDA (if generated)</a>
+    <h3>PCA features</h3>
+    <p>{{ summary.pca_features|join(', ') }}</p>
+    <h3>Missing values</h3>
+    <div class="scroll">
+        <table>
+            <tr>
+                <th>Column</th>
+                <th>Missing</th>
+            </tr>{% for c,n in summary.missing_values.items() %}<tr>
+                <td>{{c}}</td>
+                <td>{{n}}</td>
+            </tr>{% endfor %}
+        </table>
+    </div>
+</section>{% elif has_data %}<p>EDA could not be generated; check application.log.</p>{% else %}<section class="panel">
+    <p>Upload and process the DataCo CSV first.</p><a class="button" href="/upload">Upload dataset</a>
+</section>{% endif %}{% endblock %}
